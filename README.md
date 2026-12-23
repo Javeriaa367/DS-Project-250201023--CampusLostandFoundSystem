@@ -28,11 +28,13 @@ g++ -O2 src/benchmark.cpp -o benchmark -lpsapi
 .\app
 .\benchmark 1 10000
 ```
+`app` first asks which dataset to load. Menu option 11 runs the benchmark for all three structures on a
+chosen size (build `benchmark` first). `datasets/sample.csv` shows the input format (first 100 records).
 For `benchmark`, the first number is the structure (1 = sorted array, 2 = linked list, 3 = hash table)
 and the second is the dataset size (10000, 25000, 50000 or 100000). Results are added to
 `benchmarks/results.csv`. Open `benchmarks/graphs.html` in a browser and choose that file to see the graphs.
 
-The datasets (`datasets/*.csv`) are not uploaded. `generator` recreates them with a fixed seed.
+The full datasets (`datasets/items_*.csv`) are not uploaded. `generator` recreates them with a fixed seed.
 
 ## Summary of results (time in ms for 10,000 operations)
 | N | Sorted array | Linked list | Hash table |
