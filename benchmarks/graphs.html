@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Benchmark Graphs</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; max-width: 1200px; }
+  .chart { display: inline-block; margin: 10px; border: 1px solid #ccc; }
+  table { border-collapse: collapse; margin-top: 15px; }
+  td, th { border: 1px solid #999; padding: 4px 10px; text-align: right; }
+  #msg { color: #b00020; font-weight: bold; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h2>Campus Lost and Found: Benchmark Graphs</h2>
+<p>Choose your <b>benchmarks/results.csv</b> file (columns: structure, N, time_ms, peak_MB, hits).</p>
+<input type="file" id="file" accept=".csv,.txt">
+<label><input type="checkbox" id="log"> Log scale for time graph</label>
+<div id="msg"></div>
+<div id="charts"></div>
+<table id="table"></table>
+
+<script>
+var colors = { SortedArray: "#2563eb", LinkedList: "#dc2626", HashTable: "#16a34a" };
+var rows = [];
+
+document.getElementById("file").onchange = function (event) {
+  var reader = new FileReader();
+  reader.onload = function () { readCsv(reader.result); };
+  reader.readAsText(event.target.files[0]);
+};
+document.getElementById("log").onchange = draw;
+
+// Turn the CSV text into the rows list (header line is skipped automatically)
+function readCsv(text) {
+  rows = [];
+  var lines = text.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var parts = lines[i].split(",");
+    if (parts.length < 5) continue;
+    var n = Number(parts[1]);
+    if (isNaN(n)) continue;                       // header line
+    rows.push({ name: parts[0].trim(), n: n, ms: Number(parts[2]),
+                mb: Number(parts[3]), hits: parts[4].trim() });
+  }
+  draw();
+}
+
+// Average of a column for one structure and one size (handles repeated runs)
+function average(name, n, key) {
+  var total = 0, count = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].name == name && rows[i].n == n) { total += rows[i][key]; count++; }
+  }
+  return count == 0 ? null : total / count;
+}
+
+function unique(list) {
+  var result = [];
+  for (var i = 0; i < list.length; i++) if (result.indexOf(list[i]) < 0) result.push(list[i]);
+  return result;
+}
+
+function makeChart(title, key, unit, useLog, names, sizes) {
+  var W = 560, H = 340, left = 70, right = 20, top = 40, bottom = 55;
+  var values = [];
+  for (var a = 0; a < names.length; a++)
+    for (var b = 0; b < sizes.length; b++) {
+      var v = average(names[a], sizes[b], key);
+      if (v !== null) values.push(v);
+    }
+  var maxV = Math.max.apply(null, values) * 1.1;
+  var minV = useLog ? Math.min.apply(null, values) * 0.8 : 0;
+
+  function yPos(v) {
+    var fraction;
+    if (useLog) fraction = (Math.log(v) - Math.log(minV)) / (Math.log(maxV) - Math.log(minV));
+    else fraction = v / maxV;
+    return H - bottom - fraction * (H - top - bottom);
+  }
+  function xPos(i) {
+    return left + (i + 0.5) * (W - left - right) / sizes.length;
+  }
+
+  var svg = '<svg width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+  svg += '<text x="' + (W / 2) + '" y="22" text-anchor="middle" font-size="16" font-weight="bold">' + title + '</text>';
+
+  // horizontal grid lines with labels
+  for (var t = 0; t <= 4; t++) {
+    var tick;
+    if (useLog) tick = Math.exp(Math.log(minV) + (Math.log(maxV) - Math.log(minV)) * t / 4);
+    else tick = maxV * t / 4;
+    var y = yPos(tick);
+    svg += '<line x1="' + left + '" y1="' + y + '" x2="' + (W - right) + '" y2="' + y + '" stroke="#ddd"/>';
+    svg += '<text x="' + (left - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11">' + tick.toFixed(1) + '</text>';
+  }
+  // x axis labels
+  for (var i = 0; i < sizes.length; i++) {
+    svg += '<text x="' + xPos(i) + '" y="' + (H - bottom + 18) + '" text-anchor="middle" font-size="11">' + sizes[i] + '</text>';
+  }
+  svg += '<text x="' + (W / 2) + '" y="' + (H - 25) + '" text-anchor="middle" font-size="12">Number of records (N)</text>';
+  svg += '<text x="14" y="' + (H / 2) + '" font-size="12" text-anchor="middle" transform="rotate(-90 14 ' + (H / 2) + ')">' + unit + '</text>';
+
+  // one line per structure
+  for (var s = 0; s < names.length; s++) {
+    var color = colors[names[s]] || "#444";
+    var points = "";
+    var dots = "";
+    for (var j = 0; j < sizes.length; j++) {
+      var value = average(names[s], sizes[j], key);
+      if (value === null) continue;
+      points += xPos(j) + "," + yPos(value) + " ";
+      dots += '<circle cx="' + xPos(j) + '" cy="' + yPos(value) + '" r="4" fill="' + color + '"/>';
+    }
+    svg += '<polyline points="' + points + '" fill="none" stroke="' + color + '" stroke-width="2"/>' + dots;
+    svg += '<rect x="' + (left + 10 + s * 130) + '" y="30" width="12" height="12" fill="' + color + '"/>';
+    svg += '<text x="' + (left + 27 + s * 130) + '" y="40" font-size="12">' + names[s] + '</text>';
+  }
+  return svg + "</svg>";
+}
+
+function draw() {
+  var msg = document.getElementById("msg");
+  msg.innerHTML = "";
+  if (rows.length == 0) { msg.innerHTML = "No valid rows found in this file."; return; }
+
+  var names = unique(rows.map(function (r) { return r.name; }));
+  var sizes = unique(rows.map(function (r) { return r.n; })).sort(function (x, y) { return x - y; });
+
+  var html = '<div class="chart">' + makeChart("Execution time", "ms", "Time (ms)",
+             document.getElementById("log").checked, names, sizes) + '</div>';
+  html += '<div class="chart">' + makeChart("Peak memory", "mb", "Memory (MB)", false, names, sizes) + '</div>';
+  document.getElementById("charts").innerHTML = html;
+
+  // correctness check: for each N all structures must report the same hits
+  for (var i = 0; i < sizes.length; i++) {
+    var hitValues = unique(rows.filter(function (r) { return r.n == sizes[i]; })
+                               .map(function (r) { return r.hits; }));
+    if (hitValues.length > 1) msg.innerHTML += "Warning: hits differ for N=" + sizes[i] + " (" + hitValues.join(", ") + "). Check for a bug.<br>";
+  }
+
+  var table = "<tr><th>Structure</th><th>N</th><th>Time (ms)</th><th>Memory (MB)</th><th>Hits</th></tr>";
+  for (var r = 0; r < rows.length; r++)
+    table += "<tr><td>" + rows[r].name + "</td><td>" + rows[r].n + "</td><td>" + rows[r].ms.toFixed(1) +
+             "</td><td>" + rows[r].mb.toFixed(2) + "</td><td>" + rows[r].hits + "</td></tr>";
+  document.getElementById("table").innerHTML = table;
+}
+</script>
+</body>
+</html>
