@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <limits>
 #include "array.h"
 #include "hashtable.h"
@@ -28,6 +29,34 @@ string readText(const string& message) {
     return text;
 }
 
+// Lets the user pick one of the four dataset sizes
+string chooseSize() {
+    string sizes[] = {"10000", "25000", "50000", "100000"};
+    cout << "Datasets: 1) 10,000  2) 25,000  3) 50,000  4) 100,000\n";
+    int choice = readNumber("Choose dataset: ");
+    while (choice > 4) choice = readNumber("Choose 1 to 4: ");
+    return sizes[choice - 1];
+}
+
+// Runs the benchmark program once per structure, each in its own process
+void runBenchmarks() {
+    string size = chooseSize();
+#ifdef _WIN32
+    string program = ".\\benchmark";
+#else
+    string program = "./benchmark";
+#endif
+    cout << "Running 10,000 operations on each structure. Please wait..." << endl;
+    for (char type = '1'; type <= '3'; type++) {
+        string command = program + " " + type + " " + size;
+        if (system(command.c_str()) != 0) {
+            cout << "Benchmark failed. Build benchmark and generate the datasets first.\n";
+            return;
+        }
+    }
+    cout << "Results added to benchmarks/results.csv\n";
+}
+
 int main() {
     SortedArray arr(120000);
     LinkedList list;
@@ -35,7 +64,7 @@ int main() {
     ClaimQueue claims;
     Item item;
 
-    ifstream file("datasets/items_50000.csv");
+    ifstream file("datasets/items_" + chooseSize() + ".csv");
     if (!file) cout << "Dataset not found. Starting empty.\n";
     while (file && readItem(file, item)) {
         if (arr.insert(item)) {        // false for duplicate ID or full array
@@ -49,7 +78,7 @@ int main() {
         cout << "\n===== CAMPUS LOST AND FOUND =====\n"
              << "1. Add Lost Item\n2. Add Found Item\n3. Search by ID\n4. Search by Name\n"
              << "5. Display All Items\n6. Delete Item\n7. Submit Claim\n8. Process Claim\n"
-             << "9. Pending Claims\n10. Statistics\n11. Benchmark Help\n12. Exit\n";
+             << "9. Pending Claims\n10. Statistics\n11. Run Benchmarks\n12. Exit\n";
         int choice = readNumber("Enter your choice: ");
 
         if (choice == 1 || choice == 2) {
@@ -112,7 +141,7 @@ int main() {
             cout << "Total: " << arr.size << "  Lost: " << lost
                  << "  Found: " << arr.size - lost << endl;
         } else if (choice == 11) {
-            cout << "Exit, then run: benchmark <1=array 2=list 3=hash> <size>\n";
+            runBenchmarks();
         } else if (choice == 12) {
             break;
         } else cout << "Invalid choice.\n";

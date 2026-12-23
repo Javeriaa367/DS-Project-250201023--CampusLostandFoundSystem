@@ -1,0 +1,101 @@
+id,name,category,location,date,status,description
+2,Laptop,Electronics,Hostel,27-3-2026,Found,Blue Laptop
+4,Wallet,Personal,CS Lab,22-2-2026,Lost,Black Wallet
+6,Wallet,Personal,Library,17-5-2026,Found,Blue Wallet
+8,Bag,Personal,Parking,1-10-2026,Found,Grey Bag
+10,Notebook,Stationery,Cafeteria,2-4-2026,Found,Blue Notebook
+12,Laptop,Electronics,Library,22-9-2026,Lost,Black Laptop
+14,Notebook,Stationery,CS Lab,23-1-2026,Lost,Red Notebook
+16,Bag,Personal,Auditorium,12-6-2026,Lost,Red Bag
+18,Calculator,Electronics,Hostel,10-9-2026,Found,Black Calculator
+20,Bottle,Personal,Cafeteria,13-5-2026,Lost,Black Bottle
+22,Bottle,Personal,Library,13-4-2026,Found,Black Bottle
+24,Calculator,Electronics,Parking,22-2-2026,Found,Blue Calculator
+26,Keys,Personal,Cafeteria,6-2-2026,Found,White Keys
+28,Watch,Accessory,Hostel,16-4-2026,Found,Grey Watch
+30,Laptop,Electronics,CS Lab,13-6-2026,Found,Grey Laptop
+32,Bag,Personal,Hostel,6-6-2026,Found,Black Bag
+34,Phone,Electronics,Cafeteria,21-9-2026,Found,Blue Phone
+36,Bag,Personal,Hostel,14-11-2026,Found,Red Bag
+38,ID Card,Document,Library,15-7-2026,Found,Black ID Card
+40,Wallet,Personal,Hostel,2-5-2026,Lost,Black Wallet
+42,Notebook,Stationery,Parking,11-8-2026,Found,Red Notebook
+44,ID Card,Document,CS Lab,28-8-2026,Lost,Grey ID Card
+46,Bottle,Personal,Parking,9-1-2026,Lost,Blue Bottle
+48,Wallet,Personal,Parking,25-6-2026,Found,Grey Wallet
+50,ID Card,Document,CS Lab,3-9-2026,Found,Black ID Card
+52,Laptop,Electronics,CS Lab,27-5-2026,Found,Blue Laptop
+54,Bottle,Personal,Cafeteria,4-10-2026,Lost,Black Bottle
+56,Calculator,Electronics,Auditorium,25-2-2026,Lost,White Calculator
+58,Laptop,Electronics,Hostel,13-1-2026,Found,Black Laptop
+60,Bag,Personal,Cafeteria,19-11-2026,Lost,Red Bag
+62,Watch,Accessory,CS Lab,19-5-2026,Lost,Blue Watch
+64,ID Card,Document,Library,14-6-2026,Lost,Blue ID Card
+66,Laptop,Electronics,Parking,6-7-2026,Found,Red Laptop
+68,Bottle,Personal,CS Lab,12-11-2026,Lost,Blue Bottle
+70,Notebook,Stationery,Library,12-1-2026,Lost,Black Notebook
+72,Keys,Personal,Parking,15-5-2026,Lost,White Keys
+74,Phone,Electronics,Parking,11-9-2026,Lost,Red Phone
+76,Notebook,Stationery,Auditorium,14-2-2026,Found,White Notebook
+78,Wallet,Personal,CS Lab,28-11-2026,Found,Black Wallet
+80,Notebook,Stationery,Auditorium,10-5-2026,Found,Grey Notebook
+82,Phone,Electronics,Library,21-9-2026,Found,White Phone
+84,Watch,Accessory,Parking,3-4-2026,Lost,Red Watch
+86,ID Card,Document,CS Lab,3-5-2026,Found,Grey ID Card
+88,Phone,Electronics,CS Lab,2-3-2026,Lost,Black Phone
+90,Laptop,Electronics,Cafeteria,28-4-2026,Lost,White Laptop
+92,Bag,Personal,Auditorium,24-6-2026,Found,Red Bag
+94,Keys,Personal,Auditorium,2-8-2026,Found,Red Keys
+96,Calculator,Electronics,Parking,19-3-2026,Lost,Grey Calculator
+98,Laptop,Electronics,Auditorium,19-4-2026,Found,Black Laptop
+100,Calculator,Electronics,Cafeteria,7-6-2026,Found,White Calculator
+102,Bottle,Personal,Parking,26-3-2026,Lost,Red Bottle
+104,ID Card,Document,Auditorium,22-6-2026,Lost,Grey ID Card
+106,ID Card,Document,Library,28-5-2026,Lost,White ID Card
+108,Bottle,Personal,Cafeteria,5-8-2026,Found,Black Bottle
+110,Phone,Electronics,Hostel,3-9-2026,Found,Black Phone
+112,Bottle,Personal,Library,15-2-2026,Found,Grey Bottle
+114,Wallet,Personal,Library,8-3-2026,Found,Black Wallet
+116,Watch,Accessory,Auditorium,19-3-2026,Found,Grey Watch
+118,Calculator,Electronics,Library,21-2-2026,Found,Grey Calculator
+120,Notebook,Stationery,Library,8-11-2026,Lost,Red Notebook
+122,Bag,Personal,CS Lab,18-8-2026,Lost,Black Bag
+124,Bag,Personal,Auditorium,11-6-2026,Found,Black Bag
+126,Bag,Personal,Cafeteria,4-10-2026,Lost,Blue Bag
+128,Notebook,Stationery,Library,2-10-2026,Lost,Red Notebook
+130,Keys,Personal,Auditorium,15-11-2026,Lost,Grey Keys
+132,Laptop,Electronics,Parking,8-4-2026,Found,Red Laptop
+134,Phone,Electronics,Auditorium,9-5-2026,Found,Grey Phone
+136,Watch,Accessory,Parking,4-4-2026,Found,White Watch
+138,Notebook,Stationery,Auditorium,24-5-2026,Lost,Blue Notebook
+140,Wallet,Personal,Parking,10-6-2026,Found,Blue Wallet
+142,Phone,Electronics,Auditorium,3-5-2026,Lost,White Phone
+144,Laptop,Electronics,Hostel,12-10-2026,Found,Grey Laptop
+146,Bottle,Personal,Hostel,28-7-2026,Found,Grey Bottle
+148,Watch,Accessory,CS Lab,20-3-2026,Found,Red Watch
+150,Notebook,Stationery,Parking,18-9-2026,Found,Blue Notebook
+152,Calculator,Electronics,Auditorium,22-5-2026,Lost,Black Calculator
+154,Calculator,Electronics,Auditorium,15-4-2026,Lost,Black Calculator
+156,ID Card,Document,Parking,11-4-2026,Lost,White ID Card
+158,Keys,Personal,Hostel,28-5-2026,Found,Black Keys
+160,Watch,Accessory,Auditorium,4-10-2026,Found,Blue Watch
+162,ID Card,Document,Cafeteria,14-11-2026,Found,Black ID Card
+164,Wallet,Personal,Cafeteria,17-7-2026,Lost,Black Wallet
+166,Laptop,Electronics,Hostel,15-7-2026,Found,Blue Laptop
+168,Laptop,Electronics,Auditorium,21-11-2026,Found,Red Laptop
+170,Laptop,Electronics,Parking,15-3-2026,Found,White Laptop
+172,Keys,Personal,Auditorium,18-2-2026,Lost,Red Keys
+174,Bag,Personal,Auditorium,26-7-2026,Lost,Grey Bag
+176,Bag,Personal,Library,27-4-2026,Found,Red Bag
+178,Phone,Electronics,Hostel,24-8-2026,Lost,Blue Phone
+180,Keys,Personal,Auditorium,27-11-2026,Found,Black Keys
+182,Laptop,Electronics,Auditorium,14-7-2026,Found,Black Laptop
+184,Bottle,Personal,Cafeteria,15-3-2026,Found,Black Bottle
+186,Laptop,Electronics,Auditorium,16-8-2026,Found,Grey Laptop
+188,Calculator,Electronics,Auditorium,11-5-2026,Lost,Grey Calculator
+190,Bag,Personal,Cafeteria,24-5-2026,Lost,Black Bag
+192,Phone,Electronics,Parking,22-9-2026,Found,Black Phone
+194,Watch,Accessory,Hostel,18-9-2026,Lost,Grey Watch
+196,Bag,Personal,Hostel,19-8-2026,Lost,Blue Bag
+198,Calculator,Electronics,Parking,8-7-2026,Found,Blue Calculator
+200,ID Card,Document,Auditorium,19-9-2026,Found,Red ID Card

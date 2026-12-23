@@ -4,3 +4,4 @@ app
 benchmark
 generator
 datasets/*.csv
+!datasets/sample.csv
